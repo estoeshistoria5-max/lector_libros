@@ -115,10 +115,6 @@
     z-index:31;
   }
   .tooltip-wrap:hover::after{opacity:1;transform:translate(-50%,0);}
-  @media (max-width:760px){
-    #btnEEH{padding:7px 12px;font-size:11.5px;letter-spacing:.3px;}
-    #btnEEH::before{font-size:12px;}
-  }
   .zoomlabel{font-family:var(--font-mono);font-size:12px;width:44px;text-align:center;color:var(--muted);}
 
   /* ---------- SIDEBAR (índice / capítulos) ---------- */
@@ -386,14 +382,70 @@
   ::selection{background:rgba(185,141,74,.4);}
   button:focus-visible, input:focus-visible, [tabindex]:focus-visible{outline:2px solid var(--gilt-bright);outline-offset:2px;}
 
+  /* =====================================================
+     RESPONSIVE — tablets y celulares
+  ===================================================== */
   @media (max-width:760px){
-    .brand h1{font-size:17px;}
+    /* --- Topbar: se vuelve una tira deslizable horizontal,
+       así ningún botón se superpone ni se corta --- */
+    #topbar{
+      overflow-x:auto;overflow-y:hidden;
+      -webkit-overflow-scrolling:touch;scrollbar-width:none;
+      gap:8px;padding:9px 12px;
+    }
+    #topbar::-webkit-scrollbar{display:none;}
+    #topbar>*{flex:0 0 auto;}
+    .brand{margin-right:6px;}
+    .brand h1{font-size:16px;}
     .brand .sep,.brand .filename{display:none;}
-    #controlsRow{flex-wrap:wrap;gap:10px;padding:10px 12px 14px;}
-    #navCluster{order:1;width:100%;justify-content:center;margin:0;}
-    #toolsCluster{order:2;}
-    #captureCluster{order:3;margin-left:auto;}
+    #btnEEH{
+      position:static;transform:none;order:initial;
+      padding:7px 13px;font-size:12px;letter-spacing:.3px;
+    }
+    #btnEEH:hover{transform:scale(1.04);}
+    #btnEEH:active{transform:scale(.97);}
+    .tooltip-wrap::after{display:none;} /* en pantallas chicas no hay hover real */
+    .btn{padding:7px 10px;font-size:12.5px;}
+    #btnMode,#btnFullscreen,#btnOpen{padding:7px 11px;font-size:12px;}
+
+    /* --- Índice lateral --- */
+    #tocSidebar{width:86vw;}
+
+    /* --- Barra inferior: los grupos de botones envuelven en
+       vez de recortarse, y se acomodan centrados --- */
+    #controlsRow{flex-wrap:wrap;gap:8px;padding:9px 10px 12px;}
+    #scrubWrap{padding:0 10px;}
+    #navCluster{order:1;width:100%;justify-content:center;margin:0;gap:8px;}
+    #toolsCluster{order:2;width:100%;justify-content:center;flex-wrap:wrap;gap:6px;}
+    #captureCluster{order:3;width:100%;justify-content:center;margin-left:0;}
+
+    /* --- Ventanas / paneles emergentes --- */
+    .panel{padding:16px;max-width:92vw;}
+    #cropPreviewImgWrap{max-width:88vw;max-height:42vh;}
+
+    /* --- Bienvenida / dropzone --- */
+    .dz-card{padding:32px 22px;border-radius:14px;}
+    .dz-icon{width:56px;height:56px;margin-bottom:14px;}
+    .dz-card h2{font-size:21px;}
+    .dz-card p{font-size:13px;max-width:78vw;}
+
+    #toast{max-width:90vw;text-align:center;font-size:12.5px;}
   }
+
+  @media (max-width:420px){
+    .brand h1{font-size:14px;}
+    #btnEEH{padding:6px 10px;font-size:11px;}
+    #btnEEH::before{font-size:11px;}
+    .btn{padding:6px 8px;font-size:11.5px;}
+    .btn-icon{padding:6px 8px;font-size:14px;}
+    #pageIndicator{min-width:76px;font-size:12px;}
+    #epubLocLabel{min-width:44px;font-size:12px;}
+    #searchWidget{right:10px;}
+    #btnContact{right:10px;bottom:10px;padding:9px 12px;}
+    .dz-card{padding:26px 16px;}
+    .dz-card h2{font-size:18px;}
+  }
+
   @media (prefers-reduced-motion: reduce){
     .dz-card{transition:none;}
   }
@@ -1885,3 +1937,4 @@
 </script>
 </body>
 </html>
+
