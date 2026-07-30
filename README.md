@@ -1,7 +1,4 @@
-Acá tenés un texto para tu web, pensado para enganchar antes que para explicar en frío:
----
-
-**Un lector de libros como los de antes, pero en tu pantalla**
+* Un lector de libros como los de antes, pero en tu pantalla
 
 Hay algo que se pierde cuando leés un PDF en cualquier visor genérico: la sensación de estar frente a un libro. Acá quisimos recuperar eso. Abrís tu archivo y aparece como una publicación real, con sus dos páginas enfrentadas, su lomo al medio y ese giro de hoja que te hace sentir que estás pasando papel, no scrolleando una pantalla.
 
